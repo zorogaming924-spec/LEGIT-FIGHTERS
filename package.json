@@ -1,0 +1,29 @@
+{
+  "name": "legit-fighters",
+  "version": "1.16.0",
+  "private": true,
+  "description": "LEGIT FIGHTERS Phase 16 optimized Android release-ready project",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "web:prepare": "node scripts/prepare-web.js",
+    "android:sync": "npm run web:prepare && cap sync android",
+    "android:open": "cap open android",
+    "check": "node --check server/server.js && node --check scripts/prepare-web.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.4.3",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

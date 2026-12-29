@@ -1,0 +1,1 @@
+The Socket.IO browser bundle is copied here by `npm run web:prepare` after `npm install`. Do not remove the preparation step.

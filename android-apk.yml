@@ -1,0 +1,56 @@
+name: Build LEGIT FIGHTERS Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'client/**'
+      - 'server/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'capacitor.config.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/android-apk.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: npm install
+      - name: Verify server and build scripts
+        run: npm run check
+      - name: Prepare offline web assets
+        run: npm run web:prepare
+      - name: Add Android platform
+        run: npx cap add android
+      - name: Generate app icons and splash screen
+        run: npx capacitor-assets generate --android
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEGIT-FIGHTERS-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Upload build report
+        if: always()
+        run: |
+          mkdir -p build-report
+          printf 'Project: LEGIT FIGHTERS\nVersion: 1.16.0\nApplication ID: com.legit.fighters\nBuild type: Debug APK\n' > build-report/BUILD-INFO.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LEGIT-FIGHTERS-build-info
+          path: build-report/BUILD-INFO.txt
